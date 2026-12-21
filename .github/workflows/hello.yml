@@ -29,3 +29,21 @@ jobs:
         run: |
           echo "Hello from GitHub Actions!"
           ls -la
+  # 실패/성공
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: Simulate failure
+        run: |
+          echo "Something went wrong"
+          exit 1
+  # 특정한 것이 성공했을 때
+  report:
+    # needs: [job 이름]
+    needs: check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print summary
+        run: echo "All checks passed!"
