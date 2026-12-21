@@ -36,9 +36,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
       - name: Simulate failure
+        # run: |
+        #   echo "Something went wrong"
+        #   exit 1
         run: |
-          echo "Something went wrong"
-          exit 1
+          echo "Check passed"
   # 특정한 것이 성공했을 때
   report:
     # needs: [job 이름]
