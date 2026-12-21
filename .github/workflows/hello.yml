@@ -1,0 +1,31 @@
+﻿name: Hello Workflow
+
+# trigger
+on:
+  # push를 해야만 사용이 가능
+  push:
+    branches:
+      - main
+  # 수동 트리거
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  greet:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print greeting
+        run: echo "Hello from GitHub Actions!"
+  checkout:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      # uses + actions - checkout 액션을 사용해서 -> 저장소 안에 있는 파일을 불러오는 것
+      - name: List files
+        # run - 명령어 구동
+        run: |
+          echo "Hello from GitHub Actions!"
+          ls -la
