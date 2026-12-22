@@ -20,3 +20,7 @@ jobs:
           node-version: 24
       - name: 테스트
         run: node --test
+      - name: 값 확인
+        env:
+          LAB_NO: ${{ vars.LAB_NO }}
+        run: echo "LAB_NO=$LAB_NO"
