@@ -4,7 +4,7 @@ const os = require("node:os");
 const VERSION = process.env.APP_VERSION ?? "dev";
 
 function message() {
-  return `cicd-lab ${VERSION} ${os.hostname()}`;
+  return `hello cicd-lab ${VERSION} ${os.hostname()}`;
 }
 
 if (require.main === module) {
