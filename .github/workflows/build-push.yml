@@ -1,0 +1,17 @@
+name: build-push
+on:
+  push:
+    branches: [main]
+jobs:
+  push:
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-northeast-2
+      - run: aws sts get-caller-identity
