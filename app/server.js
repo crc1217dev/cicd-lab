@@ -3,6 +3,7 @@ const os = require("node:os");
 
 const VERSION = process.env.APP_VERSION ?? "dev";
 
+//커밋을 위한 주석
 function message() {
   return `hello cicd-lab ${VERSION} ${os.hostname()}`;
 }
